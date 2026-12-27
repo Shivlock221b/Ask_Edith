@@ -1,0 +1,9 @@
+00:00–00:03.5  EDITH is an AI co-pilot for maintenance, safety audits and SOP checks on Android or with the EDITH wearable. The following scenes are illustrative.
+
+00:03.5–00:08.5  A generator alarm returns. EDITH guides the technician through the approved checks for that model and prompts them to capture the filter label.
+
+00:08.5–00:13.5  A hose crosses the walkway. EDITH flags a possible trip hazard so the auditor can check it on the spot.
+
+00:13.5–00:19.5  In a welding SOP walkaround, the face shield is down, but the required extinguisher is out of view. EDITH asks for a photo and leaves the check unverified.
+
+00:19.5–00:26  A supervisor compares the recorded oil pressure with the gauge photo in the dashboard. Both show 3.2 bar in this sample service report.

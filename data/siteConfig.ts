@@ -1,31 +1,21 @@
-export const siteConfig = {
+export const site = {
   name: "EDITH",
-  title: "Shivam Tiwari — AI Product Builder | EDITH",
-  description:
-    "The portfolio of Shivam Tiwari: EDITH, AI agents, marketplaces, commerce, and full-stack products.",
-  location: "India",
-  year: "2026",
-  founder: {
-    name: "Shivam Tiwari",
-    photo: "/media/shivam.jpg",
-  },
-  contact: {
-    email: "shivam.83240@gmail.com",
-    linkedin: "",
-    x: "https://x.com/shivamt_builds",
-    xHandle: "@shivamt_builds",
-    github: "",
-  },
-  media: {
-    hero: { type: "image" as const, src: "/media/edith-concept-enclosure.jpg", poster: "" },
-    prototype: { type: "video" as const, src: "/media/prototype-demo.mp4", poster: "/media/prototype-poster.jpg" },
-  },
+  title: "EDITH | AI for industrial safety and maintenance",
+  description: "Spot hazards, check work against approved procedures and guide maintenance with the EDITH wearable, Android app and supervisor dashboard.",
+  email: "info@kaydaar.in",
+  workspace: "https://edithsafe.vercel.app/procedures",
+  appPrivacy: "https://edithsafe.vercel.app/edith/privacy.html",
+  deleteAccount: "https://edithsafe.vercel.app/edith/delete-account.html",
 };
 
-export const navItems = [
-  { label: "Demo", href: "#demo" },
-  { label: "Live flows", href: "#use-cases" },
-  { label: "System", href: "#system" },
-  { label: "Selected work", href: "#work" },
-  { label: "About", href: "#about" },
-];
+export const solutions = [
+  { id: "maintenance", label: "Maintenance co-pilot" },
+  { id: "safety", label: "Safety observations" },
+  { id: "walkaround", label: "SOP walkarounds" },
+] as const;
+
+export const products = [
+  { id: "wearable", label: "Wearable" },
+  { id: "android", label: "Android app" },
+  { id: "dashboard", label: "Web dashboard" },
+] as const;

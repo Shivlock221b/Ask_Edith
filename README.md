@@ -1,101 +1,48 @@
-# EDITH demo website
+# EDITH website
 
-A responsive, single-page demo and technical portfolio for EDITH, a wearable AI agent prototype designed and built by Shivam Tiwari. The site presents the working video, live flows, architecture, build log, and contact information for teams working on related products.
+This Next.js site introduces EDITH to maintenance, field service and safety teams. It runs independently of the EDITH workspace and Android app. The public product examples use illustrations and sample records. They never call a model or fetch plant data.
 
 ## Run locally
 
-```bash
-npm install
+Use Node.js 24 for the built-in TypeScript route tests.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open [the local site](http://localhost:3000). The pages and overview video work without credentials.
 
-## Where to add assets
+## Demo requests
 
-Put all public media in `public/media/`. Suggested filenames:
+1. In the Supabase project you want to use for website enquiries, run the **Website demo enquiries** block in [supabase/schema.sql](supabase/schema.sql). The earlier waitlist table is independent and can stay in place.
+2. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` on the server. For local development, use `.env.local`. See [.env.example](.env.example) for the variable names. Keep the secret out of public variables and source control.
+3. Verify a demo enquiry in a test environment. Successful requests appear in `public.edith_demo_requests` in the Supabase Table Editor. The team can use the contact details there to arrange the demo. The form does not reserve a calendar slot or automatically send email.
+4. If storage cannot confirm a submission, the form preserves the fields and offers a prefilled email draft to info@kaydaar.in. The visitor must send the draft from their email app.
 
-```text
-public/media/hero-demo.mp4
-public/media/prototype-demo.mp4
-public/media/prototype-front.jpg
-public/media/prototype-side.jpg
-public/media/demo-restaurant.mp4
-public/media/demo-object.mp4
-public/media/shivam.jpg
+The original `/api/follow` endpoint still accepts legacy waitlist submissions. Only `/api/demo` handles business enquiries.
+
+## Release checks
+
+```sh
+npm run lint
+npm test
+npm run build
+npm run start
 ```
 
-Then edit `data/siteConfig.ts`. Every media path and founder/social link lives there. Missing files render as deliberate placeholders, so the page will not break.
+The request tests stub the storage service and require no credentials. Check the mobile menu, product tabs, sample evidence, video, keyboard focus and form fallback on the preview.
 
-### Add a local demo video
+## Hosting
 
-1. Copy an optimized MP4 to `public/media/prototype-demo.mp4`.
-2. In `data/siteConfig.ts`, change `media.prototype.type` from `placeholder` to `video`.
-3. Keep `src: "/media/prototype-demo.mp4"`.
-4. Optionally add a poster image and set `poster: "/media/prototype-poster.jpg"`.
+Use Vercel’s Next.js preset with this folder as the project root. Set the two storage variables for each environment where demo enquiries should be saved. Set `SITE_URL` to the final marketing domain including https before building. Canonical links, social previews, the sitemap and robots file otherwise use the Vercel project production hostname, falling back to localhost outside Vercel.
 
-For the hero, repeat those steps under `media.hero`. The hero always stays muted and loops only its first 20 seconds. The prototype demo starts muted so browsers permit autoplay, and viewers can enable sound using its native video controls. Both use `playsInline` for iPhone compatibility. For best performance, export H.264 MP4 at 1080p or below and aim for roughly 5–10 MB.
+Confirm permission to name UltraTech Cement’s APCW plant publicly before launch. The deployment line lives in [components/Solutions.tsx](components/Solutions.tsx). For a new customer workspace hostname update the login and app policy links in [data/siteConfig.ts](data/siteConfig.ts).
 
-### Add a YouTube demo
+## Editing
 
-Change the media object to:
-
-```ts
-prototype: {
-  type: "youtube" as const,
-  src: "https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID",
-  poster: "",
-},
-```
-
-Vimeo embeds work with the same `youtube` type by using a Vimeo player embed URL.
-
-### Add photos
-
-Set a media item to `type: "image"` and use a path such as `/media/prototype-front.jpg`. Change the founder name and photo together under `founder` in `data/siteConfig.ts`.
-
-## Edit the content
-
-- `data/siteConfig.ts` — media, navigation, contact and social links
-- `data/projects.ts` — selected live portfolio projects
-- `data/useCases.ts` — interactive examples and status tags
-- `app/page.tsx` — demo, system, build story, and profile copy
-
-## Optional email signup backend
-
-The demo-focused homepage no longer shows an early-access form. The existing server route remains available if a signup form is restored later. It validates and normalizes addresses before inserting them into the private `edith_signups` table.
-
-### 1. Create a Supabase project and table
-
-1. Go to [Supabase](https://supabase.com/dashboard) and create a project.
-2. Open **SQL Editor**, create a new query, and paste the contents of `supabase/schema.sql`.
-3. Click **Run**. This creates `public.edith_signups`, enables Row Level Security, and blocks the public browser roles.
-
-### 2. Add local environment variables
-
-1. In Supabase, open **Project Settings → API Keys**.
-2. Copy the **Project URL** and a server-side **Secret key** beginning with `sb_secret_`.
-3. Copy `.env.example` to `.env.local` and replace the placeholders:
-
-```bash
-SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-SUPABASE_SECRET_KEY=sb_secret_YOUR_SECRET_KEY
-```
-
-Do not use a `NEXT_PUBLIC_` prefix and never commit `.env.local`. The secret key bypasses RLS and must exist only on the server.
-
-Restart `npm run dev` after changing environment variables. Submit a test address, then open **Table Editor → edith_signups** in Supabase to confirm the row appears.
-
-If the server reports `getaddrinfo ENOTFOUND`, the configured Project URL does not resolve. Open the Supabase dashboard, resume the project if it is paused, then copy the current **Project URL** from the project’s **Connect** dialog. Make sure the URL and secret key come from the same project and restart the development server.
-
-### 3. Configure Vercel
-
-In the Vercel project, open **Settings → Environment Variables** and add `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Apply them to Production, Preview, and Development as appropriate, then redeploy the site.
-
-## Analytics
-
-`lib/analytics.ts` contains a typed, provider-neutral tracking hook and the recommended event names. To add Vercel Analytics, install `@vercel/analytics` and add its component in `app/layout.tsx`. For PostHog, add `NEXT_PUBLIC_POSTHOG_KEY` and initialize the client in a small provider component. The site does not require either service to run.
-
-## Deploy
-
-Push the project to GitHub, import it in Vercel, and deploy with the default Next.js settings. Update `metadataBase` in `app/layout.tsx` when the final domain is known.
+- [app/page.tsx](app/page.tsx) contains the page layout, process, company and contact sections.
+- [components/Hero.tsx](components/Hero.tsx), [components/Solutions.tsx](components/Solutions.tsx) and [components/Platform.tsx](components/Platform.tsx) contain the interactive sections.
+- [public/field](public/field) contains compressed product scenes, real app screenshots with sample data and a 26-second silent overview. Keep the captions, transcript and descriptions in sync with video edits.
+- [app/privacy/page.tsx](app/privacy/page.tsx) describes website enquiries. Workspace privacy and account deletion use the separate EDITH app pages.
+- The original prototype media is preserved in `archive/prototype`. Both `archive` and `tmp` are excluded from Vercel uploads.

@@ -1,125 +1,86 @@
-import { Architecture } from "@/components/Architecture";
-import { ArrowUpRight, Play, XLogo } from "@/components/icons";
-import { MediaFrame } from "@/components/MediaFrame";
-import { Navbar } from "@/components/Navbar";
-import { Reveal } from "@/components/Reveal";
-import { ScenarioCards } from "@/components/ScenarioCards";
-import { SectionHeader } from "@/components/SectionHeader";
-import { projects } from "@/data/projects";
-import { siteConfig } from "@/data/siteConfig";
 import Image from "next/image";
+import { Hero } from "@/components/Hero";
+import { Platform } from "@/components/Platform";
+import { Solutions } from "@/components/Solutions";
+import { DemoForm } from "@/components/DemoForm";
+import { Navbar } from "@/components/Navbar";
+import { Brand, Icon } from "@/components/icons";
+import { Reveal } from "@/components/Reveal";
+import { products, site, solutions } from "@/data/siteConfig";
 
-const capabilities = [
-  ["01", "Multimodal perception", "Combines speech and visual context from the wearable in one request."],
-  ["02", "Memory + context", "Recalls useful preferences, facts, and recent interactions when relevant."],
-  ["03", "Agent orchestration", "Plans multi-step work and routes it to the right connected tools."],
-  ["04", "Permissioned action", "Searches, drafts, schedules, orders, or delegates—with confirmation where required."],
-];
-
-const workingTools = ["Vision", "Web search", "Memory", "Notes + tasks", "Translation", "Gmail", "Calendar", "Swiggy", "Codex"];
-
-const buildScope = [
-  ["Hardware interface", "ESP32 camera, microphone, capture controls, and spoken output."],
-  ["AI system", "Multimodal reasoning, persistent memory, tool selection, and agent orchestration."],
-  ["Connected actions", "Permission-aware workflows across search, productivity, commerce, and coding tools."],
-  ["Product experience", "Interaction model, feedback loops, confirmation states, demos, and the web experience."],
-];
+const steps = [
+  { icon: "book", title: "Add your procedures", copy: "Upload approved SOPs, manuals and site guidelines to the knowledge library. Your plant admin controls who can access them." },
+  { icon: "camera", title: "Capture the work", copy: "Film a round or follow a service checklist. EDITH links findings to the relevant moment and prompts your team when a check needs more evidence." },
+  { icon: "report", title: "Review and report", copy: "Confirm or dismiss each finding. Export the reviewed report with supporting photos, readings and references for the next shift." },
+] as const;
 
 export default function Home() {
-  return (
-    <main id="top">
-      <Navbar />
-
-      <section className="hero shell">
-        <div className="hero-copy">
-          <Reveal><p className="status-pill"><span /> Independent working prototype · Built by Shivam Tiwari</p></Reveal>
-          <Reveal delay={.05}><h1>EDITH</h1></Reveal>
-          <Reveal delay={.1}><p className="hero-title">A wearable interface<br />for AI agents.</p></Reveal>
-          <Reveal delay={.15}><p className="hero-description">EDITH sees and hears what the user does, remembers useful context, chooses the right tools, and turns a natural request into an answer or completed action.</p></Reveal>
-          <Reveal delay={.2} className="hero-actions">
-            <a href="#demo" className="button button-primary"><Play className="icon" />Watch the working demo</a>
-            <a href={`mailto:${siteConfig.contact.email}`} className="button button-ghost">Contact Shivam <ArrowUpRight className="icon" /></a>
+  return <>
+    <a href="#main" className="skip">Skip to content</a>
+    <Navbar />
+    <main id="main">
+      <Hero />
+      <Solutions />
+      <Platform />
+      <section className="section light workflow" id="how-it-works">
+        <div className="wrap">
+          <p className="label">How it works</p>
+          <h2>From site rules to a reviewed report.</h2>
+          <Reveal className="steps">
+            {steps.map(({ icon, title, copy }, i) => <article key={title}>
+              <div><Icon name={icon} size={30} /><span>0{i + 1}</span></div>
+              <h3>{title}</h3><p>{copy}</p>
+            </article>)}
           </Reveal>
-          <Reveal delay={.25}><p className="made-in">Designed and built end to end in India.</p></Reveal>
-        </div>
-        <div className="hero-visual"><MediaFrame media={siteConfig.media.hero} label="AI-generated EDITH concept enclosure visualization" notice="AI-GENERATED CONCEPT · NOT CURRENT HARDWARE" /></div>
-      </section>
-
-      <section className="prototype section" id="demo">
-        <div className="shell">
-          <SectionHeader eyebrow="01 / WORKING DEMO" title="Context in. Real work out." copy="The prototype connects wearable capture, multimodal reasoning, memory, planning, tools, confirmations, and spoken responses in one end-to-end system." />
-          <MediaFrame media={siteConfig.media.prototype} variant="demo" label="EDITH working prototype demo" />
-          <div className="capabilities" id="capabilities">
-            {capabilities.map(([num, title, copy]) => <Reveal className="capability" key={num}><span>{num}</span><h3>{title}</h3><p>{copy}</p></Reveal>)}
-          </div>
-          <Reveal className="working-stack"><p>CONNECTED IN THE CURRENT PROTOTYPE</p><div>{workingTools.map((tool) => <span key={tool}>{tool}<i /></span>)}</div></Reveal>
-        </div>
-      </section>
-
-      <section className="examples section shell" id="use-cases">
-        <SectionHeader eyebrow="02 / LIVE FLOWS" title="Five workflows, one interaction model." copy="Each flow starts with natural speech, optional visual context, and the same path from intent to a useful result." />
-        <Reveal><ScenarioCards /></Reveal>
-      </section>
-
-      <section className="idea section" id="system">
-        <div className="shell">
-          <SectionHeader eyebrow="03 / SYSTEM" title="From a glance to a completed task." />
-          <Reveal className="big-flow" aria-label="Physical world to action flow">
-            {[["WORLD", "Physical world"], ["E", "EDITH Core"], ["AI", "Agents + tools"], ["OUT", "Answer or action"]].map(([mark, label], index) => <div className="big-flow-item" key={label}><span>{mark}</span><strong>{label}</strong>{index < 3 && <i><b /></i>}</div>)}
+          <Reveal className="draft">
+            <div className="draft-art"><Image fill src="/field/log.webp" alt="Technician consulting a paper service record beside a generator" unoptimized /></div>
+            <div>
+              <p className="label">SOP creation</p>
+              <h3>Turn a demonstration into a draft SOP.</h3>
+              <p>Record an experienced technician explaining the job. EDITH combines narration, video and photos into a step-by-step draft in your format. Your team edits and approves it before use.</p>
+              <a className="text-link" href="#contact">See SOP creation <Icon name="diagonal" size={17} /></a>
+            </div>
           </Reveal>
-          <div className="architecture-wrap"><Architecture /></div>
         </div>
       </section>
-
-      <section className="progress-section section shell" id="build">
-        <SectionHeader eyebrow="04 / WHAT I BUILT" title="An end-to-end prototype, not a concept deck." copy="I worked across the device, agent system, integrations, and interaction design to make the complete loop testable." />
-        <div className="build-scope">
-          {buildScope.map(([title, copy], index) => <Reveal className="build-scope-card" delay={index * .05} key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{copy}</p></Reveal>)}
-        </div>
-      </section>
-
-      <section className="work section" id="work">
-        <div className="shell">
-          <SectionHeader eyebrow="05 / SELECTED WORK" title="More products I’ve shipped." copy="EDITH is my deepest recent build. These live products show the broader range of problems I like working on—from marketplaces and commerce to autonomous search." />
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <Reveal className="project-card" delay={index * .06} key={project.name}>
-                <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}>
-                  <div className="project-card-top"><span>{project.number}</span><span className="project-live"><i /> LIVE</span></div>
-                  <div className="project-card-main"><p>{project.category}</p><h3>{project.name}</h3><p>{project.description}</p></div>
-                  <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                  <div className="project-link"><span>{project.domain}</span><span>Visit product <ArrowUpRight className="icon" /></span></div>
-                </a>
-              </Reveal>
-            ))}
+      <section className="about light" id="about">
+        <div className="wrap about-inner">
+          <div><p className="label">About us</p><h2>Built in India.</h2></div>
+          <div className="founder">
+            <Image width={112} height={112} src="/media/shivam.jpg" alt="Shivam Tiwari" />
+            <div>
+              <h3>Shivam Tiwari <span>Founder, EDITH</span></h3>
+              <p>Shivam built EDITH’s first wearable and its firmware. Today, Kaydaar Enterprises develops EDITH for the technicians, auditors and supervisors who keep industrial sites running.</p>
+            </div>
           </div>
         </div>
       </section>
-
-      <section className="founder section shell" id="about">
-        <div className="founder-photo">
-          <Image src={siteConfig.founder.photo} alt={`${siteConfig.founder.name}, creator of EDITH`} fill sizes="(max-width: 700px) 100vw, 35vw" />
+      <section id="contact" className="section contact">
+        <div className="wrap contact-grid">
+          <div>
+            <p className="label">Book a demo</p>
+            <h2>Bring EDITH to <br />your plant.</h2>
+            <p>Choose a job your team handles every day. We’ll show you how EDITH supports the work and what your supervisor sees afterwards.</p>
+            <a className="text-link" href={"mailto:" + site.email}><Icon name="mail" /> {site.email}</a>
+          </div>
+          <DemoForm />
         </div>
-        <Reveal className="founder-copy">
-          <p className="eyebrow">06 / THE BUILDER</p>
-          <h2>Built by {siteConfig.founder.name}.</h2>
-          <blockquote>“I like building the full loop—from an ambitious interface idea to the hardware, agents, tools, and product experience that make it real.”</blockquote>
-          <p>I’m a National University of Singapore Computer Science graduate and full scholar. I build across web, mobile, LLM agents, hardware, and firmware, with a particular interest in multimodal AI and products that move beyond the chat window.</p>
-          <p>I’m looking to join a team working on agentic systems, wearables, multimodal products, or new human-computer interfaces.</p>
-          <div className="founder-links"><a className="text-link" href={`mailto:${siteConfig.contact.email}`}>Email me <ArrowUpRight className="icon" /></a><a className="text-link" href={siteConfig.contact.x} target="_blank" rel="noreferrer"><XLogo className="icon" /> Follow my work</a></div>
-        </Reveal>
       </section>
-
-      <section className="contact section shell" id="contact">
-        <Reveal className="contact-card">
-          <p className="eyebrow eyebrow-dark">07 / LET&apos;S TALK</p>
-          <h2>Building something<br />in this direction?</h2>
-          <p>If your team is working on AI agents, multimodal interfaces, wearables, or ambitious new products, I’d love to hear what you’re building.</p>
-          <div className="contact-actions"><a className="button contact-primary" href={`mailto:${siteConfig.contact.email}`}>Email Shivam <ArrowUpRight className="icon" /></a><a className="button contact-secondary" href={siteConfig.contact.x} target="_blank" rel="noreferrer"><XLogo className="icon" /> {siteConfig.contact.xHandle}</a></div>
-        </Reveal>
-      </section>
-
-      <footer className="footer shell"><div><a href="#top" className="footer-logo">SHIVAM TIWARI</a><p>AI agents, full-stack products, hardware, and new interfaces.</p><a className="footer-social" href={siteConfig.contact.x} target="_blank" rel="noreferrer"><XLogo className="icon" /> {siteConfig.contact.xHandle}</a></div><div className="footer-meta"><span>INDIA · 2026</span><span>DESIGN · HARDWARE · AGENTS · FULL STACK</span></div><a href="#top" className="back-top" aria-label="Back to top">↑</a></footer>
     </main>
-  );
+    <footer>
+      <div className="wrap">
+        <div className="footer-grid">
+          <div><Brand /><p>Industrial safety and maintenance</p></div>
+          <div><strong>Solutions</strong>{solutions.map(s => <a key={s.id} href={"#" + s.id}>{s.label}</a>)}</div>
+          <div><strong>Platform</strong>{products.map(s => <a key={s.id} href={"#" + s.id}>{s.label}</a>)}</div>
+          <div><strong>Company</strong><a href="#about">About us</a><a href="#contact">Book a demo</a><a href={site.workspace}>Workspace sign in <Icon name="diagonal" size={14} /></a></div>
+        </div>
+        <div className="footnote">
+          <span>© {new Date().getFullYear()} Kaydaar Enterprises</span>
+          <a href="/privacy">Website privacy</a><a href={site.appPrivacy}>App privacy</a><a href={site.deleteAccount}>Account deletion</a>
+        </div>
+        <p className="fineprint">Product and field scenes are illustrations. Screens show sample data. AI findings require human review. Always follow your site’s approved procedures.</p>
+      </div>
+    </footer>
+  </>;
 }

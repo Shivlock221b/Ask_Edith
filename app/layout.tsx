@@ -1,21 +1,32 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { site } from "@/data/siteConfig";
+import { origin } from "@/lib/origin";
 import "./globals.css";
 
+const geist = localFont({
+  src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
+  variable: "--font-geist", weight: "100 900", display: "swap",
+});
+const mono = localFont({
+  src: "../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2",
+  variable: "--font-mono", weight: "100 900", display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ask-edith-eta.vercel.app"),
-  title: "Shivam Tiwari — AI Product Builder | EDITH",
-  description: "The portfolio of Shivam Tiwari: EDITH, AI agents, marketplaces, commerce, and full-stack products.",
+  metadataBase: origin,
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Shivam Tiwari — AI Product Builder",
-    description: "EDITH, AI agents, marketplaces, commerce, and full-stack products.",
-    type: "website",
-    images: [{ url: "/opengraph-image?v=4", width: 1200, height: 630, alt: "EDITH — A working wearable AI agent prototype" }],
+    siteName: site.name, title: site.title, description: site.description,
+    type: "website", locale: "en_IN",
   },
-  twitter: { card: "summary_large_image", title: "Shivam Tiwari — AI Product Builder", description: "EDITH, AI agents, marketplaces, commerce, and full-stack products.", images: ["/opengraph-image?v=4"] },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0a09", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0a0c0d", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" className={geist.variable + " " + mono.variable}><body>{children}</body></html>;
 }

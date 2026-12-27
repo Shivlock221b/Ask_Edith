@@ -1,33 +1,73 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { navItems, siteConfig } from "@/data/siteConfig";
-import { ArrowUpRight, Close, Menu, Play } from "./icons";
+import { useEffect, useRef, useState } from "react";
+import { products, site, solutions } from "@/data/siteConfig";
+import { Brand, Icon } from "./icons";
+
+const groups = [
+  { title: "Solutions", items: solutions },
+  { title: "Platform", items: products },
+];
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="site-nav">
-      <nav className="nav-inner" aria-label="Primary navigation">
-        <a href="#top" className="wordmark" aria-label="EDITH home"><span className="logo-dot" />EDITH <small>/ v0</small></a>
-        <div className="nav-links">
-          {navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
-        </div>
-        <a className="nav-cta" href={`mailto:${siteConfig.contact.email}`}>Contact Shivam <ArrowUpRight className="icon" /></a>
-        <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
-          {open ? <Close className="icon" /> : <Menu className="icon" />}
+  const [menu, setMenu] = useState(false);
+  const [active, setActive] = useState("");
+  const nav = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  function close() {
+    setMenu(false);
+    setActive("");
+  }
+
+  useEffect(() => {
+    if (!menu && !active) return;
+    function outside(event: Event) {
+      if (!nav.current?.contains(event.target as Node)) close();
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        if (menu) toggle.current?.focus();
+        else nav.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+        close();
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [menu, active]);
+
+  const login = <a className="sign-in" href={site.workspace}>Sign in <Icon name="diagonal" size={15} /></a>;
+
+  return <header className="site-header">
+    <nav className="wrap header-inner" ref={nav} aria-label="Main"
+      onClick={event => { if ((event.target as HTMLElement).closest("a")) close(); }}>
+      <Brand />
+      <div className="nav-actions">
+        {login}
+        <a className="button primary header-cta" href="#contact">Book a demo <Icon name="diagonal" size={16} /></a>
+        <button ref={toggle} className="hamburger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu}
+          aria-controls="navigation" onClick={() => { setMenu(!menu); setActive(""); }}>
+          <Icon name={menu ? "close" : "menu"} size={26} />
         </button>
-      </nav>
-      <AnimatePresence>
-        {open && (
-          <motion.div className="mobile-menu" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-            {navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}<ArrowUpRight className="icon" /></a>)}
-            <a href={`mailto:${siteConfig.contact.email}`} onClick={() => setOpen(false)}>Contact Shivam <ArrowUpRight className="icon" /></a>
-            <a href="#demo" onClick={() => setOpen(false)}>Watch demo <Play className="icon" /></a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
-  );
+      </div>
+      <div className="nav-links" id="navigation" data-open={menu}>
+        {groups.map(({ title, items }) => <div className="nav-group" key={title}>
+          <button aria-expanded={title === active} aria-controls={title + "-links"}
+            onClick={() => setActive(title === active ? "" : title)}>{title} <Icon name="chevron" size={14} /></button>
+          <div className="nav-dropdown" id={title + "-links"} hidden={title !== active}>
+            {items.map(({ label, id }) => <a key={id} href={"#" + id}>{label} <Icon name="arrow" size={17} /></a>)}
+          </div>
+        </div>)}
+        <a href="#how-it-works">How it works</a>
+        <a href="#about">About us</a>
+        {login}
+      </div>
+    </nav>
+  </header>;
 }
